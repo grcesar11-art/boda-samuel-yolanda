@@ -1125,14 +1125,14 @@
       rsvpNameInput.value = guestParam.trim();
     }
 
-    // Envío de confirmación RSVP por WhatsApp
+   // Envío de confirmación RSVP por WhatsApp
     document.getElementById('rsvpForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('rsvpName').value.trim();
       const status = document.getElementById('rsvpStatus').value;
       const count = document.getElementById('rsvpCount').value.trim();
       const msg = `Hola Samuel & Yolanda, soy *${name}*. Confirmo sobre su matrimonio civil (30/12/2026): ${status}${count ? ` (${count})` : ''}.`;
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      const waUrl = `https://wa.me/573209178927?text=${encodeURIComponent(msg)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
     });
   </script>
