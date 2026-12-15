@@ -835,10 +835,9 @@
     <span id="musicLabel">Música</span>
   </button>
 
-  <!-- REPRODUCTOR DE AUDIO (LISTO PARA EL ENLACE DIRECTO .MP3) -->
+  <!-- REPRODUCTOR DE AUDIO (musica.mp3 EN LA RAÍZ DE LA RAMA main) -->
   <audio id="bgAudio" loop preload="auto">
-    <source src="https://raw.githubusercontent.com/grcesar11-art/boda-samuel-yolanda/main/musica.mp3">
-    <source src="https://raw.githubusercontent.com/grcesar11-art/boda-samuel-yolanda/main/musica.mp3">
+    <source src="https://raw.githubusercontent.com/grcesar11-art/boda-samuel-yolanda/main/musica.mp3" type="audio/mpeg" />
   </audio>
 
   <!-- CONTENIDO DE LA INVITACIÓN -->
@@ -1029,10 +1028,8 @@
     const musicBtn = document.getElementById('musicBtn');
     const musicLabel = document.getElementById('musicLabel');
     let isOpened = false;
-    let isPlaying = false;
 
     function updateMusicUI(playing) {
-      isPlaying = playing;
       if (playing) {
         musicBtn.classList.add('playing');
         musicLabel.textContent = 'Sonando';
@@ -1044,6 +1041,9 @@
 
     function playBackgroundMusic() {
       if (!bgAudio) return;
+      if (bgAudio.readyState === 0) {
+        bgAudio.load();
+      }
       const playPromise = bgAudio.play();
       if (playPromise !== undefined) {
         playPromise
@@ -1052,8 +1052,16 @@
       }
     }
 
+    if (bgAudio) {
+      bgAudio.addEventListener('play', () => updateMusicUI(true));
+      bgAudio.addEventListener('pause', () => updateMusicUI(false));
+      bgAudio.addEventListener('ended', () => updateMusicUI(false));
+      bgAudio.addEventListener('error', () => updateMusicUI(false));
+    }
+
     musicBtn.addEventListener('click', () => {
-      if (isPlaying) {
+      if (!bgAudio) return;
+      if (!bgAudio.paused) {
         bgAudio.pause();
         updateMusicUI(false);
       } else {
